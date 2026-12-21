@@ -1,0 +1,82 @@
+/* ============================================================
+   desktop-fix.css — фиксы для просмотра на ПК (курс 2)
+   Подключается в index.html ПОСЛЕ style.css:
+   <link rel="stylesheet" href="style.css?v=2.01">
+   <link rel="stylesheet" href="desktop-fix.css?v=1">
+
+   Главное отличие от простой версии: на ПК картинки вписываются
+   в лимиты СОХРАНЯЯ пропорции (width/height: auto + max-*),
+   поэтому ничего не растягивается и не сплющивается ни на
+   ноутбуках, ни на больших мониторах.
+   Мобильный не затронут: там width:100%, как в style.css.
+   ============================================================ */
+
+/* 1. Ограничиваем ширину контента в режиме чтения.
+      На ПК без этого текст и картинки растягиваются на 1200-1920px,
+      что выглядит непрофессионально и неудобно читать. */
+#scroll-box > div {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 2. Базовые стили картинок/видео — как в style.css (мобильный).
+      width:100% оставляем только мобильным: картинка тянется на
+      всю ширину экрана, как раньше. */
+.book-media {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 16px;
+    border: 4px solid white;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Планшет и ПК (от 768px): пропорции важнее растягивания.
+      width:auto + height:auto + max-width + max-height — браузер
+      вписывает картинку в лимиты, не искажая её. */
+@media (min-width: 768px) {
+    .book-media {
+        width: auto;
+        height: auto;
+        max-width: 500px;
+        max-height: 70vh;
+    }
+
+    /* Картинки и видео ВНУТРИ текста истории — чуть меньше,
+       чтобы не разрывать чтение */
+    .magic-text .book-media {
+        max-width: 450px;
+        max-height: 60vh;
+    }
+
+    /* Главная картинка дня — может быть чуть крупнее */
+    #main-image.book-media {
+        max-width: 520px;
+        max-height: 75vh;
+    }
+
+    #scroll-box > div {
+        max-width: 760px;
+    }
+}
+
+/* 4. Большие мониторы — чуть крупнее для баланса */
+@media (min-width: 1200px) {
+    #scroll-box > div {
+        max-width: 800px;
+    }
+    .book-media {
+        max-width: 550px;
+    }
+    .magic-text .book-media {
+        max-width: 500px;
+    }
+    #main-image.book-media {
+        max-width: 580px;
+    }
+}
